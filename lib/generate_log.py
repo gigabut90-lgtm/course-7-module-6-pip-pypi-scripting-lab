@@ -1,22 +1,25 @@
 from datetime import datetime
 
-log_data = ["User logged in", "User updated profile", "Report exported"]
-filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
 
-with open(filename, "w") as file:
-    for entry in log_data:
-        file.write(f"{entry}\n")
+def generate_log(data):
+    # STEP 1: Validate input
+    if not isinstance(data, list):
+        raise ValueError("Log data must be a list.")
 
-print(f"Log written to {filename}")
+    # STEP 2: Generate a filename with today's date
+    filename = f"log_{datetime.now().strftime('%Y%m%d')}.txt"
 
-import requests
+    # STEP 3: Write the log entries to a file
+    with open(filename, "w") as file:
+        for entry in data:
+            file.write(f"{entry}\n")
 
-def fetch_data():
-    response = requests.get("https://jsonplaceholder.typicode.com/posts/1")
-    if response.status_code == 200:
-        return response.json()
-    return {}
+    # STEP 4: Print a confirmation message with the filename
+    print(f"Log written to {filename}")
+
+    return filename
+
 
 if __name__ == "__main__":
-    post = fetch_data()
-    print("Fetched Post Title:", post.get("title", "No title found"))
+    log_data = ["User logged in", "User updated profile", "Report exported"]
+    generate_log(log_data)
